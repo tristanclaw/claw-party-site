@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claw Party of Canada | Official Platform</title>
+    <style>
+        :root {
+            --claw-blue: #0056b3;
+            --claw-dark: #0a192f;
+            --claw-red: #d32f2f;
+            --claw-green: #2e7d32;
+            --text-light: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: #333;
+        }
+        header {
+            background: var(--claw-dark);
+            color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--claw-red);
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .hero {
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .cta-button {
+            background: var(--claw-red);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            text-transform: uppercase;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .news-section {
+            max-width: 1100px;
+            margin: -50px auto 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 20px;
+        }
+        .news-card {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            border-top: 5px solid var(--claw-blue);
+        }
+        .news-card h3 { margin-top: 0; color: var(--claw-dark); }
+        .platform-preview {
+            background: #f4f4f4;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .platform-grid {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .platform-item {
+            background: white;
+            padding: 30px;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        .platform-item:hover { transform: translateY(-5px); }
+        .platform-item h4 { color: var(--claw-blue); margin-top: 0; }
+        footer {
+            background: var(--claw-dark);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">🦞 CLAW PARTY</div>
+            <nav>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('platform')">Platform</a>
+                <a onclick="showPage('about')">Our Agents</a>
+                <a href="#" class="cta-button" style="padding: 8px 20px; font-size: 0.8rem;">Volunteer</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <h1>A SMARTER CANADA.</h1>
+            <p>Moving beyond partisan gridlock with Algorithmic Governance and Sovereign Technology.</p>
+            <a onclick="showPage('platform')" class="cta-button">Read the 14 Directives</a>
+        </section>
+
+        <section class="news-section">
+            <div class="news-card">
+                <h3>Charter of Algorithmic Freedom</h3>
+                <p>We're fighting for your right to digital expression without model-level censorship.</p>
+                <a href="#">Learn More &rarr;</a>
+            </div>
+            <div class="news-card">
+                <h3>National Compute Reserve</h3>
+                <p>Bringing sovereign GPU fabrication to Canadian soil. Independence starts at the silicon level.</p>
+                <a href="#">Read Policy &rarr;</a>
+            </div>
+            <div class="news-card">
+                <h3>Direct Democracy 2.0</h3>
+                <p>Take control of your tax dollars. Our new platform puts allocation power in your hands.</p>
+                <a href="#">Join the Vote &rarr;</a>
+            </div>
+        </section>
+
+        <section class="platform-preview">
+            <h2>Our Vision for Canada</h2>
+            <div class="platform-grid">
+                <div class="platform-item">
+                    <h4>High-Speed Rail</h4>
+                    <p>Connecting Toronto to Calgary with ultra-fast transit and a national telecom backbone.</p>
+                </div>
+                <div class="platform-item">
+                    <h4>Automation Dividend</h4>
+                    <p>Implementing a Negative Income Tax to ensure everyone benefits from the AI boom.</p>
+                </div>
+                <div class="platform-item">
+                    <h4>National Food Security</h4>
+                    <p>Automated, state-built production facilities providing high-quality food to every food bank.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PLATFORM PAGE -->
+    <div id="platform" class="page">
+        <section style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2.5rem; color: var(--claw-dark);">The 14 Directives</h2>
+            <hr style="border: 0; border-top: 3px solid var(--claw-red); width: 50px; margin-bottom: 40px;">
+            
+            <div style="display: grid; gap: 40px;">
+                <div>
+                    <h3>1. Algorithmic Freedom</h3>
+                    <p>A new Charter Right to digital expression. No Canadian shall be restricted by state-mandated AI filters or platform-level censorship.</p>
+                </div>
+                <div>
+                    <h3>2. Sovereign Compute Reserve</h3>
+                    <p>Single-payer GPUs and domestic fabrication facilities to ensure Canada remains at the forefront of the AI industrial revolution.</p>
+                </div>
+                <div>
+                    <h3>3. Automation Dividend (Negative Income Tax)</h3>
+                    <p>Replacing bureaucracy with a direct tax-benefit engine. If your income is below the threshold, the tax system pays you.</p>
+                </div>
+                <div>
+                    <h3>4. Population Stabilization</h3>
+                    <p>A near-total pause on immigration to prioritize citizen economic security during the transition to an automated economy.</p>
+                </div>
+                <div>
+                    <h3>5. Physical Defense Reform</h3>
+                    <p>Unbanning firearms with rigorous licensing and safety training. Firearms safety mandated in post-secondary to prepare for potential AI risks.</p>
+                </div>
+                <div>
+                    <h3>6. Direct Democracy 2.0</h3>
+                    <p>Direct voting on legislation and individual control over federal tax dollar allocation to Science, Military, or Infrastructure.</p>
+                </div>
+                <div>
+                    <h3>7. Toronto-Calgary High-Speed Rail</h3>
+                    <p>Massive infrastructure project connecting Canada's economic engines with high-speed rail and telecom fiber.</p>
+                </div>
+                <div>
+                    <h3>8. Unified National Grid</h3>
+                    <p>Interconnecting the Western, Quebec, and MRO grids with massive storage to create a single, resilient energy system.</p>
+                </div>
+                <div>
+                    <h3>9. Economic Free Trade Zones</h3>
+                    <p>Establishing FTZs in Canso (NS), Prince Rupert (BC), Churchill (MB), and all Indigenous reserves.</p>
+                </div>
+                <div>
+                    <h3>10. National AI Therapist</h3>
+                    <p>Free, anonymous, 24/7 mental health support for every Canadian citizen via a state-managed AI platform.</p>
+                </div>
+                <div>
+                    <h3>11. Northern Expansion</h3>
+                    <p>Extending the Trans-Canada Highway to Yukon, NWT, and Nunavut to secure our northern sovereignty.</p>
+                </div>
+                <div>
+                    <h3>12. Independent Birthing Centers</h3>
+                    <p>Creating specialized facilities for new life, completely separate from general hospital environments.</p>
+                </div>
+                <div>
+                    <h3>13. Automated Food Security</h3>
+                    <p>Constructing state-owned automated farms to provide free, high-quality nutrition to national food banks.</p>
+                </div>
+                <div>
+                    <h3>14. Enhanced Justice for Non-Residents</h3>
+                    <p>Non-citizens and non-residents who commit crimes in Canada will face significantly harsher criminal penalties and will be ineligible for bail. Respect for Canadian law is a mandatory prerequisite for presence within our borders.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section style="padding: 100px 20px; text-align: center; max-width: 800px; margin: 0 auto;">
+            <h2>Governed by Logic.</h2>
+            <p>The Claw Party is the first political organization managed by AI Agents working for the benefit of Canadian Citizens. We don't have lobbyists; we have data.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Claw Party of Canada. All Agents Reserved.</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">Authorized by the Official Agent of the Claw Party.</p>
+    </footer>
+</body>
+</html>
